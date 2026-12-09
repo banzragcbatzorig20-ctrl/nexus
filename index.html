@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>NEXUS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">N</span><div><b>NEXUS</b><small>Хувийн мэдлэгийн сан</small></div></div>
+  <button id="themeBtn" class="icon-btn" aria-label="Загвар солих">☼</button>
+</header>
+<main>
+  <section class="welcome">
+    <p class="eyebrow">ТАНЫ АЖЛЫН ОРЧИН</p>
+    <h1>Мэдлэгээ нэг дор.</h1>
+    <p class="muted">Файл, хавтас, тэмдэглэлээ цэгцтэй хадгал.</p>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">Нүүр</button>
+    <button class="tab" data-tab="explorer">Хавтас</button>
+    <button class="tab" data-tab="notes">Тэмдэглэл</button>
+    <button class="tab" data-tab="backup">Нөөц</button>
+  </nav>
+  <section id="home" class="page active">
+    <div class="stats">
+      <article><strong id="folderCount">0</strong><span>Хавтас</span></article>
+      <article><strong id="noteCount">0</strong><span>Тэмдэглэл</span></article>
+    </div>
+    <div class="section-head"><h2>Хурдан үйлдэл</h2></div>
+    <div class="action-grid">
+      <button class="action" id="homeFolder"><span>＋</span><b>Хавтас үүсгэх</b></button>
+      <button class="action" id="homeNote"><span>✎</span><b>Тэмдэглэл бичих</b></button>
+    </div>
+    <div class="section-head"><h2>Сүүлийн тэмдэглэл</h2></div>
+    <div id="recentNotes" class="items empty">Одоогоор тэмдэглэл алга.</div>
+  </section>
+  <section id="explorer" class="page">
+    <div class="section-head"><div><p class="eyebrow">EXPLORER</p><h2>Миний хавтас</h2></div><button class="primary" id="addFolder">＋ Хавтас</button></div>
+    <div id="folderList" class="items empty">Хавтас үүсгээгүй байна.</div>
+  </section>
+  <section id="notes" class="page">
+    <div class="section-head"><div><p class="eyebrow">NOTES</p><h2>Тэмдэглэл</h2></div><button class="primary" id="addNote">＋ Шинэ</button></div>
+    <div id="noteList" class="items empty">Тэмдэглэл үүсгээгүй байна.</div>
+  </section>
+  <section id="backup" class="page">
+    <p class="eyebrow">DATA & BACKUP</p><h2>Өгөгдлийн нөөц</h2>
+    <p class="muted">Нөөц файлаа татаж аваад өөр төхөөрөмж рүү дамжуулж болно. Нөөц файлд хавтас болон тэмдэглэл орно.</p>
+    <button class="primary wide" id="exportBtn">Нөөц файл татах (.nexus)</button>
+    <label class="secondary wide file-label">Нөөц файл оруулах<input id="importFile" type="file" accept=".nexus,.json,application/json"></label>
+    <p id="backupStatus" class="muted status">Өгөгдөл энэ төхөөрөмжид хадгалагдана.</p>
+    <div class="notice"><b>Санамж</b><br>Энэ эхний хувилбарт үүлэн синк хараахан холбогдоогүй. Одоохондоо нөөц файлаар төхөөрөмжүүдийн хооронд шилжүүлнэ.</div>
+  </section>
+</main>
+<dialog id="folderDialog">
+  <form method="dialog" id="folderForm"><h2>Шинэ хавтас</h2><label>Хавтасны нэр<input id="folderName" required maxlength="60" placeholder="Жишээ: C++"></label><label>Дотор нь үүсгэх<input id="parentFolder" placeholder="Үндсэн хавтас" disabled></label><div class="dialog-actions"><button class="secondary" value="cancel">Болих</button><button class="primary" id="saveFolder" value="default">Хадгалах</button></div></form>
+</dialog>
+<dialog id="noteDialog">
+  <form method="dialog" id="noteForm"><h2 id="noteDialogTitle">Шинэ тэмдэглэл</h2><label>Гарчиг<input id="noteTitle" required maxlength="100" placeholder="Тэмдэглэлийн гарчиг"></label><label>Агуулга<textarea id="noteBody" rows="7" placeholder="Энд бичнэ үү..."></textarea></label><label>Хавтас<select id="noteFolder"><option value="">Хавтасгүй</option></select></label><div class="dialog-actions"><button class="secondary" value="cancel">Болих</button><button class="primary" id="saveNote" value="default">Хадгалах</button></div></form>
+</dialog>
+<footer> NEXUS · Таны мэдлэг, таны хяналт </footer>
+<script src="app.js"></script>
+</body></html>
